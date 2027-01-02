@@ -1,11 +1,12 @@
-import { demoCategories, demoTags } from '@/lib/data';
+import PostCard from '@/components/PostCard';
+import { demoCategories, demoTags, demoPosts } from '@/lib/data';
 import { Search } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Home() {
     return (
         <main className="page-main">
-            {/* Intro */}
+            {/* Intro (шапка, введение, вводный блок)*/}
             <section className="blog-intro" aria-labelledby="blog-title">
                 <div className="blog-intro__heading">
                     <p className="eyebrow">Учебный проект</p>
@@ -37,7 +38,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Toolbar */}
+            {/* Toolbar (категории, Панель инструментов, панель фильтров) */}
             <section
                 className="toolbar"
                 id="categories"
@@ -62,7 +63,7 @@ export default function Home() {
                 </nav>
             </section>
 
-            {/* Tags */}
+            {/* Tags (Теги) */}
             <ul className="tag-cloud" aria-label="Метки">
                 {demoTags.map((tag) => (
                     <li className="tag-cloud__item" key={tag.id}>
@@ -71,7 +72,7 @@ export default function Home() {
                 ))}
             </ul>
 
-            {/* Posts */}
+            {/* Posts (вывод постов) */}
             <section className="post-section" aria-labelledby="posts-title">
                 {/* Заголовок */}
                 <div className="section-heading">
@@ -81,10 +82,9 @@ export default function Home() {
                 </div>
                 {/* Посты */}
                 <div className="post-grid">
-                    <h1>Пост #1</h1>
-                    <h1>Пост #2</h1>
-                    <h1>Пост #3</h1>
-                    <h1>Пост #4</h1>
+                        {demoPosts.map((post) => (
+                            <PostCard key={post.id} post={post} />
+                        ))}
                 </div>
             </section>
         </main>

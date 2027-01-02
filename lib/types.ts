@@ -32,3 +32,7 @@ export type BlogComment = {
     body: string;
     createdAt: string;
 };
+
+// export type PostCardPost = {
+//     post: BlogPost;
+// }
